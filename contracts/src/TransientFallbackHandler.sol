@@ -50,7 +50,9 @@ contract TransientFallbackHandler is IFallbackHandler {
     }
 
     /// @inheritdoc IFallbackHandler
-    /// @dev This method requires the inheriting contract to be the function caller.
+    /// @dev This method requires the inheriting contract to be the function caller. Every caller gets the magic number,
+    /// by a call or a static call, until the chain transaction ends. Do not register a selector whose answer grants
+    /// authority, such as ERC-1271 `isValidSignature`.
     function registerSelector(bytes4 selector, bytes4 magicNumber) external virtual override {
         require(msg.sender == address(this), NonSelfCallNotAllowed({nonSelfCaller: msg.sender}));
         _registerSelector({selector: selector, magicNumber: magicNumber});
