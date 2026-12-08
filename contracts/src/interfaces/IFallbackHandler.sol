@@ -5,12 +5,6 @@ pragma solidity ^0.8.30;
 /// @author Anoma Foundation, 2026
 /// @notice The interface of a contract handling fallbacks.
 interface IFallbackHandler {
-    /// @notice Emitted when a fallback was handled by the fallback handler.
-    /// @param sender The sender of the fallback function call.
-    /// @param selector The selector of the calling function.
-    /// @param data The calldata.
-    event FallbackHandled(address indexed sender, bytes4 indexed selector, bytes data);
-
     /// @notice The fallback function being able handle different ERC standards by responding to registered function
     /// selectors with magic numbers.
     /// @param data An alias being equivalent to `msg.data`. This feature of the fallback function was introduced with

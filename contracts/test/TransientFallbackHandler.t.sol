@@ -91,7 +91,9 @@ contract TransientFallbackHandlerTest is Test {
         _erc1155.mint({to: address(_handler), id: 0, amount: 1});
     }
 
-    function test_handleFallback_emits_FallbackHandled_event(bytes4 selector, bytes4 magicNumber) public {
+    function testFuzz_handleFallback_returns_the_magic_number_to_a_static_call(bytes4 selector, bytes4 magicNumber)
+        public
+    {
         vm.assume(selector != IFallbackHandler.registerSelector.selector);
         vm.assume(selector != IFallbackHandler.lookupMagicNumber.selector);
         vm.assume(magicNumber != _UNREGISTERED);
@@ -99,14 +101,9 @@ contract TransientFallbackHandlerTest is Test {
         vm.prank(address(_handler));
         _handler.registerSelector({selector: selector, magicNumber: magicNumber});
 
-        bytes memory data = abi.encodeWithSelector(selector, uint256(42), keccak256("payload"));
-
-        vm.expectEmit(address(_handler));
-        emit IFallbackHandler.FallbackHandled({sender: address(this), selector: selector, data: data});
-
-        // solhint-disable-next-line avoid-low-level-calls
-        (bool success,) = address(_handler).call(data);
-        assertTrue(success, "fallback call failed");
+        (bool success, bytes memory returnData) = address(_handler).staticcall(abi.encodeWithSelector(selector));
+        assertTrue(success, "static call of the fallback failed");
+        assertEq(abi.decode(returnData, (bytes4)), magicNumber, "fallback returned an unexpected magic number");
     }
 
     function test_handleFallback_reverts_on_callback_from_unregistered_selector() public {

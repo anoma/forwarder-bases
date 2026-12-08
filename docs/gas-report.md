@@ -15,15 +15,14 @@
 | receive                                                                    |            2300 |  9025 |   2300 | 22476 |       3 |
 | sweep                                                                      |           21800 | 39511 |  34301 | 58078 |       5 |
 
-| src/TransientFallbackHandler.sol:TransientFallbackHandler Contract |                 |      |        |      |         |
-|--------------------------------------------------------------------|-----------------|------|--------|------|---------|
-| Deployment Cost                                                    | Deployment Size |      |        |      |         |
-|                                                             173419 |            1089 |      |        |      |         |
-|                                                                    |                 |      |        |      |         |
-| Function Name                                                      | Min             | Avg  | Median | Max  | # Calls |
-| fallback                                                           |            3316 | 3316 |   3316 | 3316 |     256 |
-| lookupMagicNumber                                                  |             392 |  392 |    392 |  392 |       3 |
-| registerSelector                                                   |             404 |  404 |    404 |  404 |     260 |
+| src/TransientFallbackHandler.sol:TransientFallbackHandler Contract |                 |     |        |     |         |
+|--------------------------------------------------------------------|-----------------|-----|--------|-----|---------|
+| Deployment Cost                                                    | Deployment Size |     |        |     |         |
+|                                                             151595 |             980 |     |        |     |         |
+|                                                                    |                 |     |        |     |         |
+| Function Name                                                      | Min             | Avg | Median | Max | # Calls |
+| lookupMagicNumber                                                  |             392 | 392 |    392 | 392 |       3 |
+| registerSelector                                                   |             404 | 404 |    404 | 404 |       4 |
 
 | test/examples/ForwarderExample.sol:ForwarderExample Contract |                 |       |        |       |         |
 |--------------------------------------------------------------|-----------------|-------|--------|-------|---------|
